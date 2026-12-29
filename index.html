@@ -76,6 +76,13 @@ progress{height:10px;border:0;border-radius:20px;overflow:hidden;appearance:none
 .ticker{padding:14px 20px;width:100%;font-size:16px}.ticker span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.issues{gap:8px}.issues button{padding:6px 13px}
 @media(max-width:960px){header{flex-wrap:wrap}nav{order:3;width:100%}}
 @media(max-width:600px){nav{flex-wrap:wrap;justify-content:center}nav button{padding:6px;font-size:14px}.ticker{display:grid;grid-template-columns:1fr auto;gap:4px}.ticker span{grid-column:1/-1;grid-row:2;white-space:normal}.story{padding:17px;gap:8px}.story h2{font-size:21px}.badgeNews{display:none}}
+
+.newsPic{display:block;position:relative;width:24%;aspect-ratio:5/3;overflow:hidden;border-radius:15px;flex:none}
+.newsPic>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.story:hover .newsPic>*{transform:scale(1.045)}
+.story{padding:16px;gap:22px}
+@media(max-width:640px){.story{display:block;position:relative}.newsPic{width:100%;margin-bottom:12px}.story>span:last-child{position:absolute;right:18px;bottom:14px}.story small{display:block;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.story:hover .newsPic>*{transform:none}}
 </style>
 <!-- Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
@@ -172,13 +179,22 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE. -->
 <header><strong><svg width="39" height="35" viewBox="0 0 42 36" aria-hidden="true"><circle cx="30" cy="10" r="9" fill="#fd693c"/><path fill="#133f36" d="M0 32L15 4l9 16 5-6 13 18Z"/><path fill="#e1f1f4" d="M9 20l6-11 6 11-6-4Z"/></svg> DuyPeakAds</strong><nav id="menu"></nav><span class="tag" id="streak"></span></header><main id="app"></main>
 <script>
-const bulletin=[{"date":"2026-12-29","items":[{"title":"Lý do giúp màn hình Spatial Signage 3D nổi bật giữa hàng loạt màn hình quảng cáo tại sân bay Tân Sơn Nhất","source":"CafeBiz","link":"https://cafebiz.vn/ly-do-giup-man-hinh-spatial-signage-3d-noi-bat-giua-hang-loat-man-hinh-quang-cao-tai-san-bay-tan-son-nhat-176261229181805678.chn","time":1798545600000,"type":0},{"title":"Biết lead đến từ kênh quảng cáo nào và ra doanh thu?","source":"GenK","link":"https://genk.vn/biet-lead-den-tu-kenh-quang-cao-nao-va-ra-doanh-thu-16526122915341068.chn","time":1798534800000,"type":1},{"title":"Rebrand năm 2026: Các thương hiệu đang làm mới bản sắc mà không cần thay logo","source":"Advertising Vietnam","link":"https://news.google.com/rss/articles/CBMitgFBVV95cUxNZG9YeDQ4NFhGNUFIdjlWTlkzdWpPaWJNcHo1QktydmJZT0NOTG40ZllLNURtbVY3azNfRTRneHNHWV9oc3NKeWpNczZCQUQ1TlIwSUszX2ZvcnA3aWp2SHhxeDVoSlR0Rkg0aDFHbl9rb2JhdXFZSWZEeURjNEJiaVhJMzJKVDVyWC1wYmJBdm85bTVUWWIxUzVaVDQwenZRU0VpRUFNc1NFN0F5a0dhTU9YS2JPUQ?oc=5","time":1798517967000,"type":2}]}];// DAILY
+const bulletin=[{"date":"2026-12-29","items":[{"title":"Lý do giúp màn hình Spatial Signage 3D nổi bật giữa hàng loạt màn hình quảng cáo tại sân bay Tân Sơn Nhất","source":"CafeBiz","link":"https://cafebiz.vn/ly-do-giup-man-hinh-spatial-signage-3d-noi-bat-giua-hang-loat-man-hinh-quang-cao-tai-san-bay-tan-son-nhat-176261229181805678.chn","time":1798545600000,"type":0,"image":"https://cafebiz.cafebizcdn.vn/thumb_w/1200/162123310254002176/2026/12/29/photo1798537817458-17985378179991997113305-17985430887912081741940.jpg"},{"title":"Biết lead đến từ kênh quảng cáo nào và ra doanh thu?","source":"GenK","link":"https://genk.vn/biet-lead-den-tu-kenh-quang-cao-nao-va-ra-doanh-thu-16526122915341068.chn","time":1798534800000,"type":1,"image":"https://genk.mediacdn.vn/thumb_w/1200/139269124445442048/2026/12/29/photo1798530253610-17985302538561556707709-17985332535521856607277.png"},{"title":"Rebrand năm 2026: Các thương hiệu đang làm mới bản sắc mà không cần thay logo","source":"Advertising Vietnam","link":"https://news.google.com/rss/articles/CBMitgFBVV95cUxNZG9YeDQ4NFhGNUFIdjlWTlkzdWpPaWJNcHo1QktydmJZT0NOTG40ZllLNURtbVY3azNfRTRneHNHWV9oc3NKeWpNczZCQUQ1TlIwSUszX2ZvcnA3aWp2SHhxeDVoSlR0Rkg0aDFHbl9rb2JhdXFZSWZEeURjNEJiaVhJMzJKVDVyWC1wYmJBdm85bTVUWWIxUzVaVDQwenZRU0VpRUFNc1NFN0F5a0dhTU9YS2JPUQ?oc=5","time":1798517967000,"type":2}]}];// DAILY
 const escNews=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const stamp=s=>s.split('-').reverse().join('/')
+function thumb(a){
+const shapes=[
+'<rect x="46" y="39" width="186" height="100" rx="9" fill="#154840"/><path d="M139 138v26m-32 0h64" stroke="#154840" stroke-width="10"/><path d="M60 122l49-44 32 18 53-41v67" fill="#87d6ae"/><circle cx="191" cy="65" r="23" fill="#ffb450"/>',
+'<rect x="62" y="32" width="164" height="120" rx="12" fill="#fff9e3"/><path stroke="#236859" stroke-width="16" d="M97 128V98m32 30V78m32 50V58"/><circle cx="190" cy="100" r="37" stroke="#143e36" stroke-width="10" fill="#7dd9ba" fill-opacity=".6"/><path d="M216 128l27 28" stroke="#143e36" stroke-width="14" stroke-linecap="round"/>',
+'<g transform="rotate(-12 150 90)"><rect x="68" y="26" width="107" height="134" rx="9" fill="#224d42"/><circle cx="121" cy="75" r="32" fill="#f7b65c"/><path d="M84 127l32-55 38 55" fill="#ed7358"/></g><g transform="rotate(13 188 110)"><rect x="152" y="48" width="85" height="109" rx="8" fill="white"/><path fill="#8465d5" d="M164 60h61v53h-61z"/><path stroke="#214439" stroke-width="5" d="M165 128h49m-49 10h28"/></g>'
+]
+return '<span class="newsPic"><svg aria-hidden="true" viewBox="0 0 300 180" style="background:'+['#b2dfd6','#ffd6a0','#dcd1fa'][a.type]+'"><circle cx="225" cy="35" r="56" fill="#fff" opacity=".4"/>'+shapes[a.type]+'</svg>'+(a.image?'<img src="'+escNews(a.image)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span>'
+}
+
 function newsTab(edition=0){
 const issue=bulletin[edition]
 if(!issue)return show('<h1>Tin Digital</h1><p>Chưa có bản tin.</p>',4)
-show('<h1>Tin Digital</h1><p>Mỗi ngày 1–3 bài từ báo chí và cộng đồng marketing. Giờ Việt Nam.</p><div class="issues">'+bulletin.map((d,i)=>'<button class="'+(i===edition?'on':'')+'" onclick="newsTab('+i+')">'+stamp(d.date).slice(0,5)+'</button>').join('')+'</div><h3>Bản tin ngày '+stamp(issue.date)+'</h3>'+issue.items.map((a,i)=>'<a class="story" target="_blank" rel="noopener noreferrer" href="'+escNews(a.link)+'"><span class="badgeNews" style="background:'+['#d1eddf','#ffe2ad','#e3ddff'][a.type]+'">0'+(i+1)+'</span><div><b>'+['Tin ngành','Kiến thức','Doanh nghiệp'][a.type]+'</b><h2>'+escNews(a.title)+'</h2><small>'+escNews(a.source)+' · '+new Date(a.time).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'})+'</small></div><span>↗</span></a>').join('')+'<small>Tuyển chọn tự động từ RSS theo từ khóa. Bấm vào tiêu đề để đọc tại nguồn. Nếu không có bài mới phù hợp, bản tin gần nhất sẽ được giữ lại.</small>',4)
+show('<h1>Tin Digital</h1><p>Mỗi ngày 1–3 bài từ báo chí và cộng đồng marketing. Giờ Việt Nam.</p><div class="issues">'+bulletin.map((d,i)=>'<button class="'+(i===edition?'on':'')+'" onclick="newsTab('+i+')">'+stamp(d.date).slice(0,5)+'</button>').join('')+'</div><h3>Bản tin ngày '+stamp(issue.date)+'</h3>'+issue.items.map((a,i)=>'<a class="story" target="_blank" rel="noopener noreferrer" href="'+escNews(a.link)+'">'+thumb(a)+'<div><b>'+['Tin ngành','Kiến thức','Doanh nghiệp'][a.type]+'</b><h2>'+escNews(a.title)+'</h2><small>'+escNews(a.source)+' · '+new Date(a.time).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'})+'</small></div><span>↗</span></a>').join('')+'<small>Tuyển chọn tự động từ RSS theo từ khóa. Bấm vào tiêu đề để đọc tại nguồn. Nếu không có bài mới phù hợp, bản tin gần nhất sẽ được giữ lại.</small>',4)
 }
 function headline(){
 const issue=bulletin[0]

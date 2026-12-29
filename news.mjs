@@ -42,9 +42,25 @@ items.push(a)
 if(!items.length)process.exit(0)
 items.sort((a,b)=>b.time-a.time)
 console.log(items.map(x=>[x.source,x.title,day(x.time)]))
+await addPhotos(items)
 const next=[{date:today,items},...old].slice(0,7)
 if(!marker.test(html))throw Error('Missing bulletin marker')
 fs.writeFileSync(file,html.replace(marker,()=> 'const bulletin='+JSON.stringify(next).replaceAll('<','\\u003c')+';// DAILY'))
 
 
+
+async function addPhotos(entries){
+await Promise.all(entries.map(async a=>{
+try{
+const url=new URL(a.link)
+if(url.protocol!=='https:'||!['genk.vn','cafebiz.vn','vnexpress.net','marketingai.vn','advertisingvietnam.com'].includes(url.host))return
+const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(9000)})
+if(!res.ok)return
+const tags=(await res.text()).match(/<meta\b[^>]+>/gi)||[]
+const tag=tags.find(t=>/["']og:image["']/i.test(t))
+const src=tag?.match(/content\s*=\s*["']([^"']+)["']/i)?.[1]
+if(src){const image=new URL(src.replaceAll('&amp;','&'),url);if(image.protocol==='https:')a.image=image.href}
+}catch{console.log('Illustration:',a.source)}
+}))
+}
 
