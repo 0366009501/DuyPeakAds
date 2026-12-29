@@ -606,16 +606,17 @@ function aboutDuy(){
 show(`<article class="sheet aboutDuy">
 <small>HỌC DIGITAL MARKETING TỪ THỰC TẾ</small>
 <h1>Về DuyPeakAds</h1>
+<aside class="box"><h2>Bản quyền và liên hệ</h2>
+<p>© DuyPeakAds thuộc bản quyền của <strong>Nguyễn Lê Phương Duy</strong></p>
+<p>Liên hệ và góp ý qua <a href="tel:0366009501">0366009501</a></p>
+<small>Hình ảnh, thương hiệu và bài viết từ nguồn bên ngoài thuộc về chủ sở hữu tương ứng.</small></aside>
 <p>Chạy quảng cáo ra nhiều đơn thì đã có lời chưa? DuyPeakAds giúp bạn trả lời những câu hỏi như vậy bằng cách đọc số liệu, tính chi phí và thử đưa ra quyết định trước khi chi tiền thật.</p>
 <div class="box"><h2>Bắt đầu từ đâu?</h2><p>Nếu mới làm quen, hãy chọn một nền tảng bạn muốn học và bắt đầu từ bài đầu tiên. Nếu đã chạy quảng cáo, thử 5 câu hôm nay để tìm phần cần ôn.</p>
 <div class="handActions"><button class="primary" onclick="goToSection(6)">Chọn khóa học →</button><button onclick="goToSection(0)">Bài tập hôm nay →</button></div></div>
 <h2>Bạn có thể làm gì?</h2>
 <section><button onclick="goToSection(6)">Khóa học →</button><p>Học Facebook, Google, TikTok, Shopee và AI/Automation qua 100 bài có hướng dẫn thực hành và bài thi cuối khóa.</p></section><section><button onclick="goToSection(2)">Luyện tập →</button><p>Chọn một chuyên đề, làm đề tổng hợp hoặc ôn lại những câu đã trả lời sai.</p></section><section><button onclick="goToSection(1)">Sổ tay →</button><p>Tra công thức, thuật ngữ và lưu danh sách việc cần kiểm tra trước khi chạy quảng cáo.</p></section><section><button onclick="goToSection(5)">${toolsLabel} →</button><p>Nhập số liệu của bạn để tính CPA mục tiêu, ROAS hòa vốn, lợi nhuận và ngân sách.</p></section><section><button onclick="goToSection(4)">Tin Digital →</button><p>Đọc tin về ngành, doanh nghiệp và các nền tảng từ nguồn bài viết gốc.</p></section><section><button onclick="goToSection(3)">Tiến độ →</button><p>Theo dõi chuỗi ngày học, tỷ lệ trả lời đúng và kết quả từng khóa.</p></section>
 <p class="muted">Bạn có thể học miễn phí mà không cần đăng ký. Tiến độ được lưu trong trình duyệt trên thiết bị này và chưa đồng bộ giữa các thiết bị. Xóa dữ liệu trang web có thể làm mất tiến độ.</p>
-<footer class="box"><h2>Bản quyền và liên hệ</h2>
-<p>© DuyPeakAds thuộc bản quyền của <strong>Nguyễn Lê Phương Duy</strong>.</p>
-<p>Liên hệ và góp ý qua <a href="tel:0366009501">0366009501</a></p>
-<small>Hình ảnh, thương hiệu và bài viết từ nguồn bên ngoài thuộc về chủ sở hữu tương ứng.</small></footer></article>`,7)
+</article>`,7)
 }
 function home(){D=date();let a=db.days[D]||[],count=a.length
 show('<section class="hero">'+art+'<div><small>BÀI TẬP NGÀY '+new Date().toLocaleDateString('vi-VN')+'</small><h1>'+(count===5?'Đã về đích hôm nay!':'Luyện tính hiệu quả <br>quảng cáo')+'</h1><p>5 bài toán thực chiến · Khoảng 10 phút</p><button class="go" onclick="start()">'+(count===5?'Xem lời giải':count?'Tiếp tục luyện':'Bắt đầu luyện')+'　→</button> '+courseBtn+'</div></section>'+headline()+'<div class="layout"><article><div class="row"><h2>Lộ trình hôm nay</h2><b>'+count+'/5</b></div><progress max="5" value="'+count+'"></progress>'+daily().map(([i],k)=>'<button class="item" '+tint(i)+' onclick="start('+Math.min(count,k)+')"><span class="tag '+(a[k]?.right?'done':'')+'">'+(a[k]?a[k].right?'✓':'×':'0'+(k+1))+'</span><span>'+topics[i][0]+'<small class="muted">'+topics[i][1]+'</small></span><span>'+(k>count?'·':'→')+'</span></button>').join('')+'</article><div><article><h3>7 ngày gần nhất</h3><div class="days">'+Array.from({length:7},(_,i)=>{let day=D-6+i;return '<div class="'+(db.days[day]?.length===5?'yes':'')+'">'+['CN','T2','T3','T4','T5','T6','T7'][new Date(day*86400000).getUTCDay()]+'<b>'+new Date(day*86400000).getUTCDate()+'</b></div>'}).join('')+'</div><small>Hoàn thành 5 câu để giữ chuỗi ngày học.</small></article><br><article><h3>Sổ tay</h3><p>Đã đọc '+db.read.length+'/'+topics.length+' bài học</p><button onclick="library()">Tra công thức →</button></article></div></div><footer style="text-align:center;margin:24px auto"><button onclick="goToSection(7)">Về DuyPeakAds →</button></footer>')}
