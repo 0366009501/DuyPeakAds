@@ -83,6 +83,10 @@ progress{height:10px;border:0;border-radius:20px;overflow:hidden;appearance:none
 .story{padding:16px;gap:22px}
 @media(max-width:640px){.story{display:block;position:relative}.newsPic{width:100%;margin-bottom:12px}.story>span:last-child{position:absolute;right:18px;bottom:14px}.story small{display:block;padding-right:20px}}
 @media(prefers-reduced-motion:reduce){.story:hover .newsPic>*{transform:none}}
+
+footer{margin:20px auto;padding:20px;max-width:1080px}.calc input{display:block;width:100%;margin:3px 0 14px}.calc{grid-template-columns:1fr 1.2fr;align-items:start}.calc label{display:block;font-size:16px}.calc .line{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #dde8e4;padding:10px 0}.line b{color:#135a48;overflow-wrap:anywhere}.calc h3{margin-top:18px}.calc button{margin-top:14px}.calc .box{font-size:16px}
+@media(max-width:1180px){header{flex-wrap:wrap}nav{order:3;width:100%;flex-wrap:wrap;justify-content:center}}
+@media(max-width:760px){.calc{grid-template-columns:1fr}.calc input{padding:8px}.calc article{padding:17px}}
 </style>
 <!-- Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
@@ -316,9 +320,10 @@ function save(){try{localStorage.adpeak1=JSON.stringify(db)}catch{ok=false}}
 let list,pos,mode,marks,filter='',term=''
 const legacy=()=>[[0,1,2][D%3],[3,4,5,6][D%4],[7,8,9][D%3],[10,13,14][D%3],[11,12][D%2]].map((i,n)=>[i,D*31+n*1747])
 function show(html,n=0){
+if(lastSection!==n){lastSection=n;track("page_view",{page_title:["Home","Library","Practice","Progress","News","Calculator"][n]})}
 let chain=0,l=D-(db.days[D]?.length===5?0:1);while(db.days[l--]?.length===5)chain++
 $('streak').textContent='🔥 '+chain+' ngày liên tiếp'
-$('menu').innerHTML=['Hôm nay','Kho kiến thức','Luyện tập','Tiến độ','Tin Digital'].map((s,i)=>'<button class="'+(n===i?'on':'')+'" onclick="'+['home()','library()','practice()','historyPage()','newsTab()'][i]+'">'+s+'</button>').join('')
+$('menu').innerHTML=['Hôm nay','Kho kiến thức','Luyện tập','Tiến độ','Tin Digital','Máy tính'].map((s,i)=>'<button class="'+(n===i?'on':'')+'" onclick="'+['home()','library()','practice()','historyPage()','newsTab()','calculator()'][i]+'">'+s+'</button>').join('')
 $('app').innerHTML=(!ok?'<p>Trình duyệt chặn lưu tiến độ. Dữ liệu chỉ có trong phiên này.</p>':'')+html;window.scrollTo(0,0)}
 function tint(i){
 const colors=['#d4eddf','#ffe3b9','#fbd7cf','#dce7ff','#eae1f9','#ccece9','#f9eaa8','#e5edc6','#f7ddea']
@@ -385,9 +390,93 @@ let v=(choice?String(choice):$('answer').value).trim().replace(/\s/g,'')
 if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'')
 if(!/^-?\d+([.,]\d+)?$/.test(v))return $('error').textContent='Hãy nhập một số, ví dụ 250000 hoặc 3,25.'
 let num=Number(v.replace(',','.')),pair=list[pos],q=question(...pair),right=Math.abs(num-q.ans)<.005000001
-marks.push({num,right});db.runs++;db.correct=(db.correct||0)+Number(right)
+marks.push({num,right});if(marks.length===list.length)track(mode===0?"daily_complete":"practice_complete");db.runs++;db.correct=(db.correct||0)+Number(right)
 db.miss=db.miss.filter(x=>String(x)!==String(pair));if(!right)db.miss.push(pair)
 save();quiz()}
 function historyPage(){show('<h1>Tiến độ học tập</h1><article><h2>'+db.runs+' câu đã làm · '+(db.runs?fmt(100*db.correct/db.runs):0)+'% đúng</h2><p>Tính cả các lần ôn lại. Đã đọc '+db.read.length+'/32 bài.</p><button onclick="review()">'+(db.miss.length?'Ôn '+db.miss.length+' câu sai':'Luyện thêm')+'</button><hr><h3>Lịch sử bài hằng ngày</h3>'+(Object.keys(db.days).reverse().filter(d=>db.days[d].length).map(d=>'<p>'+new Date(d*86400000).toLocaleDateString('vi-VN',{timeZone:'UTC'})+' · Đã làm '+db.days[d].length+'/5 · Đúng '+db.days[d].filter(a=>a.right).length+'</p>').join('')||'Chưa có bài hằng ngày.')+'<hr><small>Tiến độ lưu trên trình duyệt này. Hãy mở cùng tệp và dùng cùng hồ sơ trình duyệt.</small></article>',3)}
+const gaID=''
+const gaReady=typeof location!=='undefined'&&/^G-[A-Z0-9]+$/.test(gaID)&&location.hostname==='0366009501.github.io'
+function analyticsConsent(yes){
+localStorage.setItem('duypeak.metrics',yes?'yes':'no')
+location.reload()
+}
+function track(name,params={}){
+if(window.gtag)window.gtag('event',name,params)
+}
+function initMetrics(){
+if(!gaReady)return
+let answer
+try{answer=localStorage.getItem('duypeak.metrics')}catch{return}
+let pane=document.createElement('footer')
+pane.innerHTML='<details '+(!answer?'open':'')+'><summary>Quyền riêng tư · Đo lường '+(answer==='yes'?'đang bật':'đang tắt')+'</summary><p>Bạn có đồng ý cho Google Analytics dùng cookie để đo lượt xem, lượt hoàn thành bài và sử dụng công cụ? App không gửi các số liệu bạn nhập. Bạn có thể đổi lựa chọn tại đây.</p><button onclick="analyticsConsent(false)">Từ chối</button> <button onclick="analyticsConsent(true)">Đồng ý</button></details>'
+document.body.append(pane)
+if(answer!=='yes')return
+window.dataLayer=window.dataLayer||[]
+window.gtag=function(){window.dataLayer.push(arguments)}
+window.gtag('js',new Date())
+window.gtag('config',gaID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false})
+const tag=document.createElement('script')
+tag.async=true
+tag.src='https://www.googletagmanager.com/gtag/js?id='+gaID
+document.head.append(tag)
+}
+initMetrics()
+let lastSection=-1
+const calcTabs=['CPA & ROAS','Lãi thực','Ngân sách','Phễu bán hàng','Dự báo']
+const calcFields={
+avg:['Giá trị trung bình đơn giao (đ)',1000000],margin:['Biên lãi trước Ads (%)',50],goal:['Biên lãi muốn giữ (%)',20],rate:['Tỷ lệ giao thành công (%)',80],fee:['Phí mỗi đơn hoàn hoặc hủy (đ)',50000],orders:['Số đơn đặt',150],sent:['Số đơn giao thành công',120],cost:['Giá vốn mỗi đơn giao (đ)',400000],ship:['Biến phí khác mỗi đơn giao (đ)',100000],spend:['Chi phí quảng cáo (đ)',30000000],target:['Doanh thu cần từ Ads (đ)',1000000000],cpa:['CPA đơn đặt (đ)',200000],days:['Số ngày chạy',30],close:['Tỷ lệ lead thành đơn đặt (%)',10],cv:['Tỷ lệ nhấp thành lead (%)',5],ctr:['CTR (%)',2],delta:['Mức thay đổi CPA (%)',20]}
+const groups=['avg margin goal rate fee','orders sent avg cost ship fee spend','target avg rate cpa days','orders close cv ctr cpa','spend cpa delta rate avg margin fee'].map(g=>g.split(' '))
+const cases={}
+function calculator(k=0){
+const fields=groups[k].map(id=>{let [label,d]=calcFields[id];return '<label>'+label+'<input autocomplete="off" id="m_'+id+'" inputmode="'+(id==='delta'?'text':'decimal')+'" value="'+escNews(cases[k]?.[id]??d)+'"></label>'}).join('')
+show('<h1>Máy tính Marketing</h1><p>Sửa số mẫu để xem kết quả ngay. Dữ liệu chỉ nằm trong tab này.</p><div class="issues">'+calcTabs.map((s,i)=>'<button class="'+(i===k?'on':'')+'" onclick="calculator('+i+')">'+s+'</button>').join('')+'</div><div class="layout calc"><article><h2>'+calcTabs[k]+'</h2><div id="inputs">'+fields+'</div><small>Nhập tiền theo đồng, ví dụ 200.000. Dùng dấu phẩy cho số thập phân.</small><br><button onclick="delete cases['+k+'];calculator('+k+')">Khôi phục số mẫu</button></article><article aria-live="polite" id="results"></article></div>',5)
+let counted=false
+function update(){
+let obj=cases[k]={}
+for(let id of groups[k])obj[id]=$('m_'+id).value.trim().replace(/\s/g,'')
+let values={}
+for(let [id,s] of Object.entries(obj)){
+if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replaceAll('.','')
+let n=Number(s.replace(',','.')),pct=calcFields[id][0].includes('%')
+if(!/^-?\d+([.,]\d+)?$/.test(s)||!Number.isFinite(n)||n>Number.MAX_SAFE_INTEGER||(id==='delta'?n<=-100:n<0)||(pct&&id!=='delta'&&n>100)||(!pct&&!Number.isInteger(n))||(!n&&'avg rate cpa days close cv ctr orders'.split(' ').includes(id))){
+$('results').textContent='Kiểm tra lại ô '+calcFields[id][0]+'. '+(id==='delta'?'Mức thay đổi phải lớn hơn −100%.':pct?'Nhập tỷ lệ từ '+(['goal','margin'].includes(id)?'0':'trên 0')+' đến 100%.':'Nhập số nguyên hợp lệ, không âm.');return false}
+values[id]=pct?n/100:n
+}
+$('results').innerHTML=compute(k,values)
+return true
+}
+$('inputs').oninput=()=>{if(update()&&!counted){track('calculator_use',{tool:calcTabs[k]});counted=true}}
+update()
+}
+function compute(k,{avg,margin,goal,rate,fee,orders,sent,cost,ship,spend,target,cpa,days,close,cv,ctr,delta}){
+let result='<h2>Kết quả dự tính</h2>',row=(label,n,unit=' đ')=>result+='<div class="line"><span>'+label+'</span><b>'+(Number.isFinite(n)?fmt(n)+unit:'—')+'</b></div>'
+let note=''
+if(k===0){
+const pre=avg*margin-(1-rate)*fee/rate,limit=pre-avg*goal
+row('CPA giao hòa vốn',Math.max(0,pre));row('CPA đặt hòa vốn',Math.max(0,pre*rate));row('CPA đặt mục tiêu',Math.max(0,limit*rate));row('ROAS thực hòa vốn',pre>0?avg/pre:null,'×');row('ROAS thực mục tiêu',limit>0?avg/limit:null,'×');row('ACOS thực tối đa để đạt mục tiêu',Math.max(0,limit/avg*100),'%')
+note=(limit<=0?'Không có ngân sách quảng cáo dương nào đạt mục tiêu. ':'')+'Biên trước Ads đã trừ biến phí đơn giao, chưa tính phí hoàn. CPA đặt mục tiêu = AOV × (biên trước Ads − biên muốn giữ) × tỷ lệ giao − phí hoàn × tỷ lệ hoàn. ROAS dùng doanh thu giao thành công.'
+}else if(k===1){
+if(sent>orders)return 'Đơn giao thành công không thể vượt số đơn đặt.'
+let rev=sent*avg,profit=rev-sent*(cost+ship)-(orders-sent)*fee-spend
+row('Doanh thu thực',rev);row('Chi phí hoàn hủy',(orders-sent)*fee);row('Lãi đóng góp sau Ads',profit);row('Biên lãi',100*profit/rev,'%');row('CPA giao',spend/sent);row('ROAS thực',rev/spend,'×');row('ACOS thực',100*spend/rev,'%')
+note='Giả định đơn chưa giao đều đã hoàn hoặc hủy, hàng còn nguyên. Lãi đã trừ biến phí và quảng cáo, chưa trừ chi phí cố định và thuế.'
+}else if(k===2){
+let delivered=Math.ceil(target/avg),need=Math.ceil(delivered/rate-1e-9)
+row('Đơn cần giao',delivered,'');row('Đơn cần đặt',need,'');row('Tổng ngân sách',need*cpa);row('Trung bình mỗi ngày',need*cpa/days)
+note='Làm tròn lên số đơn ở mỗi bước. Ngân sách = đơn cần đặt × CPA đặt. Giả định CPA và tỷ lệ giao ổn định.'
+}else if(k===3){
+const leads=Math.ceil(orders/close-1e-9),clicks=Math.ceil(leads/cv-1e-9)
+row('Lead cần có',leads,'');row('Lượt nhấp',clicks,'');row('Lượt hiển thị',Math.ceil(clicks/ctr-1e-9),'');row('CPL mục tiêu',cpa*close);row('CPC mục tiêu',cpa*close*cv);row('CPM mục tiêu',1000*cpa*close*cv*ctr)
+note='Chia ngược số đơn qua từng tỷ lệ chuyển đổi. CPL = CPA × tỷ lệ chốt. CPC = CPL × tỷ lệ nhấp thành lead.'
+}else{
+for(const [title,f] of [['Cơ sở',1],['Sau thay đổi',1+delta]]){
+const placed=spend/(cpa*f),rev=placed*avg*rate
+result+='<h3>'+title+'</h3>';row('CPA đặt',cpa*f);row('Đơn giao kỳ vọng',placed*rate,'');row('Doanh thu',rev);row('Lãi sau Ads',rev*margin-placed*(1-rate)*fee-spend)
+}
+note='Giữ nguyên ngân sách, AOV và tỷ lệ giao. Biên trước Ads chưa gồm phí hoàn. Dùng số đơn kỳ vọng chưa làm tròn.'
+}
+return result+'<div class="box">'+note+'</div><small>Dấu — biểu thị chỉ số không xác định.</small>'
+}
+
 home()
 </script></html>
