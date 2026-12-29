@@ -159,7 +159,7 @@ body:has(#jump[open]){overflow:hidden}
 .toolU span{opacity:0}
 .toolU:before{content:"u";position:absolute;inset:0}
 .toolU:after{content:"";position:absolute;background:currentColor;width:.18em;height:.18em;border-radius:50%;left:50%;top:calc(50% + .35em);transform:translateX(-50%)}
-</style>
+.aboutDuy section{border-bottom:1px solid #cce1e5;padding-top:16px}.aboutDuy h2{margin-top:20px}.aboutDuy .box h2{margin-top:0}.aboutDuy a{color:inherit;font-weight:800}.aboutDuy h1{font-size:clamp(26px,5vw,46px)}</style>
 <!-- Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -524,14 +524,15 @@ function save(){try{localStorage.adpeak1=JSON.stringify(db)}catch{ok=false}}
 let list,pos,mode,marks,filter='',term=''
 const legacy=()=>[[0,1,2][D%3],[3,4,5,6][D%4],[7,8,9][D%3],[10,13,14][D%3],[11,12][D%2]].map((i,n)=>[i,D*31+n*1747])
 const toolsLabel='<span>Công c<span class="toolU"><span>ụ</span></span></span>'
-const names=['Hôm nay','Sổ tay','Luyện tập','Tiến độ','Tin Digital','Công cụ','Khóa học']
+const names=['Hôm nay','Sổ tay','Luyện tập','Tiến độ','Tin Digital','Công cụ','Khóa học','Về DuyPeakAds']
 const symbols=['M3 10l9-7 9 7v11h-6v-7H9v7H3Z','M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14','M20 12a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4L22 2m-5 1v4h4','M4 20V10m8 10V4m8 16v-7','M3 4h15v15q0 2 2 2H5q-2 0-2-2ZM18 9h4v10q0 2-2 2M7 8h7m-7 4h7m-7 4h4','M5 2h14v20H5ZM8 6h8m-8 5h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0v3m-8 0h1m3 0h1']
 symbols.push('M2 9l10-5 10 5-10 5L2 9Zm4 3v5l6 3 6-3v-5M22 9v8')
+symbols.push('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2')
 let draft=''
 function goToSection(i){
 if($('answer'))draft=$('answer').value
 if($('jump').open)$('jump').close()
-;[home,library,practice,historyPage,newsTab,calculator,academy][i]()
+;[home,library,practice,historyPage,newsTab,calculator,academy,aboutDuy][i]()
 $('app').focus({preventScroll:true})
 }
 function openJump(){
@@ -549,10 +550,10 @@ $('jump').addEventListener('close',()=>$('switcher').setAttribute('aria-expanded
 }
 
 function show(html,n=0){
-if(lastSection!==n){lastSection=n;track("page_view",{page_title:["Home","Library","Practice","Progress","News","Calculator","Courses"][n]})}
+if(lastSection!==n){lastSection=n;track("page_view",{page_title:["Home","Library","Practice","Progress","News","Calculator","Courses","About"][n]})}
 let chain=0,l=D-(db.days[D]?.length===5?0:1);while(db.days[l--]?.length===5)chain++
 $('streak').innerHTML='🔥 '+chain+' ngày<span class="suffix"> liên tiếp</span>'
-for(const id of ['menu','links'])$(id).innerHTML=[0,6,2,1,5,4,3].map(i=>'<button '+(n===i?'class="on" aria-current="page"':'')+' onclick="goToSection('+i+')">'+(id==='links'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>':'')+(i===5?toolsLabel:names[i])+'</button>').join('')
+for(const id of ['menu','links'])$(id).innerHTML=(id==='links'?[0,6,2,1,5,4,3,7]:[0,6,2,1,5,4,3]).map(i=>'<button '+(n===i?'class="on" aria-current="page"':'')+' onclick="goToSection('+i+')">'+(id==='links'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>':'')+(i===5?toolsLabel:names[i])+'</button>').join('')
 $('app').innerHTML=(!ok?'<p>Trình duyệt chặn lưu tiến độ. Dữ liệu chỉ có trong phiên này.</p>':'')+html;window.scrollTo(0,0)}
 function tint(i){
 const colors=['#d4eddf','#ffe3b9','#fbd7cf','#dce7ff','#eae1f9','#ccece9','#f9eaa8','#e5edc6','#f7ddea']
@@ -600,8 +601,24 @@ let a=legacy();a.splice(D%5,1);a.splice((D+1)%4,1)
 for(let n=0;n<2;n++)a.push([15+(2*D+n)%advanced.length,D*50+n*337+(n?4:0)])
 return a
 }
+
+function aboutDuy(){
+show(`<article class="sheet aboutDuy">
+<small>HỌC DIGITAL MARKETING TỪ THỰC TẾ</small>
+<h1>Về DuyPeakAds</h1>
+<p>Chạy quảng cáo ra nhiều đơn thì đã có lời chưa? DuyPeakAds giúp bạn trả lời những câu hỏi như vậy bằng cách đọc số liệu, tính chi phí và thử đưa ra quyết định trước khi chi tiền thật.</p>
+<div class="box"><h2>Bắt đầu từ đâu?</h2><p>Nếu mới làm quen, hãy chọn một nền tảng bạn muốn học và bắt đầu từ bài đầu tiên. Nếu đã chạy quảng cáo, thử 5 câu hôm nay để tìm phần cần ôn.</p>
+<div class="handActions"><button class="primary" onclick="goToSection(6)">Chọn khóa học →</button><button onclick="goToSection(0)">Bài tập hôm nay →</button></div></div>
+<h2>Bạn có thể làm gì?</h2>
+<section><button onclick="goToSection(6)">Khóa học →</button><p>Học Facebook, Google, TikTok, Shopee và AI/Automation qua 100 bài có hướng dẫn thực hành và bài thi cuối khóa.</p></section><section><button onclick="goToSection(2)">Luyện tập →</button><p>Chọn một chuyên đề, làm đề tổng hợp hoặc ôn lại những câu đã trả lời sai.</p></section><section><button onclick="goToSection(1)">Sổ tay →</button><p>Tra công thức, thuật ngữ và lưu danh sách việc cần kiểm tra trước khi chạy quảng cáo.</p></section><section><button onclick="goToSection(5)">${toolsLabel} →</button><p>Nhập số liệu của bạn để tính CPA mục tiêu, ROAS hòa vốn, lợi nhuận và ngân sách.</p></section><section><button onclick="goToSection(4)">Tin Digital →</button><p>Đọc tin về ngành, doanh nghiệp và các nền tảng từ nguồn bài viết gốc.</p></section><section><button onclick="goToSection(3)">Tiến độ →</button><p>Theo dõi chuỗi ngày học, tỷ lệ trả lời đúng và kết quả từng khóa.</p></section>
+<p class="muted">Bạn có thể học miễn phí mà không cần đăng ký. Tiến độ được lưu trong trình duyệt trên thiết bị này và chưa đồng bộ giữa các thiết bị. Xóa dữ liệu trang web có thể làm mất tiến độ.</p>
+<footer class="box"><h2>Bản quyền và liên hệ</h2>
+<p>© DuyPeakAds thuộc bản quyền của <strong>Nguyễn Lê Phương Duy</strong>.</p>
+<p>Liên hệ và góp ý qua <a href="tel:0366009501">0366009501</a></p>
+<small>Hình ảnh, thương hiệu và bài viết từ nguồn bên ngoài thuộc về chủ sở hữu tương ứng.</small></footer></article>`,7)
+}
 function home(){D=date();let a=db.days[D]||[],count=a.length
-show('<section class="hero">'+art+'<div><small>BÀI TẬP NGÀY '+new Date().toLocaleDateString('vi-VN')+'</small><h1>'+(count===5?'Đã về đích hôm nay!':'Luyện tính hiệu quả <br>quảng cáo')+'</h1><p>5 bài toán thực chiến · Khoảng 10 phút</p><button class="go" onclick="start()">'+(count===5?'Xem lời giải':count?'Tiếp tục luyện':'Bắt đầu luyện')+'　→</button> '+courseBtn+'</div></section>'+headline()+'<div class="layout"><article><div class="row"><h2>Lộ trình hôm nay</h2><b>'+count+'/5</b></div><progress max="5" value="'+count+'"></progress>'+daily().map(([i],k)=>'<button class="item" '+tint(i)+' onclick="start('+Math.min(count,k)+')"><span class="tag '+(a[k]?.right?'done':'')+'">'+(a[k]?a[k].right?'✓':'×':'0'+(k+1))+'</span><span>'+topics[i][0]+'<small class="muted">'+topics[i][1]+'</small></span><span>'+(k>count?'·':'→')+'</span></button>').join('')+'</article><div><article><h3>7 ngày gần nhất</h3><div class="days">'+Array.from({length:7},(_,i)=>{let day=D-6+i;return '<div class="'+(db.days[day]?.length===5?'yes':'')+'">'+['CN','T2','T3','T4','T5','T6','T7'][new Date(day*86400000).getUTCDay()]+'<b>'+new Date(day*86400000).getUTCDate()+'</b></div>'}).join('')+'</div><small>Hoàn thành 5 câu để giữ chuỗi ngày học.</small></article><br><article><h3>Sổ tay</h3><p>Đã đọc '+db.read.length+'/'+topics.length+' bài học</p><button onclick="library()">Tra công thức →</button></article></div></div>')}
+show('<section class="hero">'+art+'<div><small>BÀI TẬP NGÀY '+new Date().toLocaleDateString('vi-VN')+'</small><h1>'+(count===5?'Đã về đích hôm nay!':'Luyện tính hiệu quả <br>quảng cáo')+'</h1><p>5 bài toán thực chiến · Khoảng 10 phút</p><button class="go" onclick="start()">'+(count===5?'Xem lời giải':count?'Tiếp tục luyện':'Bắt đầu luyện')+'　→</button> '+courseBtn+'</div></section>'+headline()+'<div class="layout"><article><div class="row"><h2>Lộ trình hôm nay</h2><b>'+count+'/5</b></div><progress max="5" value="'+count+'"></progress>'+daily().map(([i],k)=>'<button class="item" '+tint(i)+' onclick="start('+Math.min(count,k)+')"><span class="tag '+(a[k]?.right?'done':'')+'">'+(a[k]?a[k].right?'✓':'×':'0'+(k+1))+'</span><span>'+topics[i][0]+'<small class="muted">'+topics[i][1]+'</small></span><span>'+(k>count?'·':'→')+'</span></button>').join('')+'</article><div><article><h3>7 ngày gần nhất</h3><div class="days">'+Array.from({length:7},(_,i)=>{let day=D-6+i;return '<div class="'+(db.days[day]?.length===5?'yes':'')+'">'+['CN','T2','T3','T4','T5','T6','T7'][new Date(day*86400000).getUTCDay()]+'<b>'+new Date(day*86400000).getUTCDate()+'</b></div>'}).join('')+'</div><small>Hoàn thành 5 câu để giữ chuỗi ngày học.</small></article><br><article><h3>Sổ tay</h3><p>Đã đọc '+db.read.length+'/'+topics.length+' bài học</p><button onclick="library()">Tra công thức →</button></article></div></div><footer style="text-align:center;margin:24px auto"><button onclick="goToSection(7)">Về DuyPeakAds →</button></footer>')}
 let selectedTrack=0,viewMode=1,sourceView=1
 const foldText=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
 let shelf=0,lookup=''
