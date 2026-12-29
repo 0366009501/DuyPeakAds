@@ -154,7 +154,12 @@ body:has(#jump[open]){overflow:hidden}
 .photo.shot-s1 .mark:last-of-type span{margin-top:7px}
 .photo.shot-s2 .mark:nth-of-type(2) span,.photo.shot-g2 .mark span,.photo.shot-a3 .mark:not(:last-child) span{right:0!important;left:auto!important}
 .photo .mark:focus-visible{outline:3px solid #0877ae}
-#handList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start;margin-top:18px}#handList article{min-width:0;overflow-wrap:anywhere}#handList h3{margin:10px 0}.handActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}.handActions button{font-size:15px;padding:9px 12px}#handTabs{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}</style>
+#handList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start;margin-top:18px}#handList article{min-width:0;overflow-wrap:anywhere}#handList h3{margin:10px 0}.handActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}.handActions button{font-size:15px;padding:9px 12px}#handTabs{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.toolU{position:relative;display:inline-block}
+.toolU span{opacity:0}
+.toolU:before{content:"u";position:absolute;inset:0}
+.toolU:after{content:"";position:absolute;background:currentColor;width:.18em;height:.18em;border-radius:50%;left:50%;top:calc(50% + .35em);transform:translateX(-50%)}
+</style>
 <!-- Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -518,6 +523,7 @@ try{db=JSON.parse(localStorage.adpeak1||'null')||db}catch{ok=false}
 function save(){try{localStorage.adpeak1=JSON.stringify(db)}catch{ok=false}}
 let list,pos,mode,marks,filter='',term=''
 const legacy=()=>[[0,1,2][D%3],[3,4,5,6][D%4],[7,8,9][D%3],[10,13,14][D%3],[11,12][D%2]].map((i,n)=>[i,D*31+n*1747])
+const toolsLabel='<span>Công c<span class="toolU"><span>ụ</span></span></span>'
 const names=['Hôm nay','Sổ tay','Luyện tập','Tiến độ','Tin Digital','Công cụ','Khóa học']
 const symbols=['M3 10l9-7 9 7v11h-6v-7H9v7H3Z','M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14','M20 12a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4L22 2m-5 1v4h4','M4 20V10m8 10V4m8 16v-7','M3 4h15v15q0 2 2 2H5q-2 0-2-2ZM18 9h4v10q0 2-2 2M7 8h7m-7 4h7m-7 4h4','M5 2h14v20H5ZM8 6h8m-8 5h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0v3m-8 0h1m3 0h1']
 symbols.push('M2 9l10-5 10 5-10 5L2 9Zm4 3v5l6 3 6-3v-5M22 9v8')
@@ -546,7 +552,7 @@ function show(html,n=0){
 if(lastSection!==n){lastSection=n;track("page_view",{page_title:["Home","Library","Practice","Progress","News","Calculator","Courses"][n]})}
 let chain=0,l=D-(db.days[D]?.length===5?0:1);while(db.days[l--]?.length===5)chain++
 $('streak').innerHTML='🔥 '+chain+' ngày<span class="suffix"> liên tiếp</span>'
-for(const id of ['menu','links'])$(id).innerHTML=[0,6,2,1,5,4,3].map(i=>'<button '+(n===i?'class="on" aria-current="page"':'')+' onclick="goToSection('+i+')">'+(id==='links'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>':'')+names[i]+'</button>').join('')
+for(const id of ['menu','links'])$(id).innerHTML=[0,6,2,1,5,4,3].map(i=>'<button '+(n===i?'class="on" aria-current="page"':'')+' onclick="goToSection('+i+')">'+(id==='links'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[i]+'"/></svg>':'')+(i===5?toolsLabel:names[i])+'</button>').join('')
 $('app').innerHTML=(!ok?'<p>Trình duyệt chặn lưu tiến độ. Dữ liệu chỉ có trong phiên này.</p>':'')+html;window.scrollTo(0,0)}
 function tint(i){
 const colors=['#d4eddf','#ffe3b9','#fbd7cf','#dce7ff','#eae1f9','#ccece9','#f9eaa8','#e5edc6','#f7ddea']
@@ -735,7 +741,7 @@ const groups=['avg margin goal rate fee','orders sent avg cost ship fee spend','
 const cases={}
 function calculator(k=0){
 const fields=groups[k].map(id=>{let [label,d]=calcFields[id];return '<label>'+label+'<input autocomplete="off" id="m_'+id+'" inputmode="'+(id==='delta'?'text':'decimal')+'" value="'+escNews(cases[k]?.[id]??d)+'"></label>'}).join('')
-show('<h1>Công cụ Marketing</h1><p>Sửa số mẫu để xem kết quả ngay. Dữ liệu chỉ nằm trong tab này.</p><div class="issues">'+calcTabs.map((s,i)=>'<button class="'+(i===k?'on':'')+'" onclick="calculator('+i+')">'+s+'</button>').join('')+'</div><div class="layout calc"><article><h2>'+calcTabs[k]+'</h2><div id="inputs">'+fields+'</div><small>Nhập tiền theo đồng, ví dụ 200.000. Dùng dấu phẩy cho số thập phân.</small><br><button onclick="delete cases['+k+'];calculator('+k+')">Khôi phục số mẫu</button></article><article aria-live="polite" id="results"></article></div>',5)
+show('<h1>'+toolsLabel+' Marketing</h1><p>Sửa số mẫu để xem kết quả ngay. Dữ liệu chỉ nằm trong tab này.</p><div class="issues">'+calcTabs.map((s,i)=>'<button class="'+(i===k?'on':'')+'" onclick="calculator('+i+')">'+s+'</button>').join('')+'</div><div class="layout calc"><article><h2>'+calcTabs[k]+'</h2><div id="inputs">'+fields+'</div><small>Nhập tiền theo đồng, ví dụ 200.000. Dùng dấu phẩy cho số thập phân.</small><br><button onclick="delete cases['+k+'];calculator('+k+')">Khôi phục số mẫu</button></article><article aria-live="polite" id="results"></article></div>',5)
 let counted=false
 function update(){
 let obj=cases[k]={}
