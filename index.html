@@ -112,6 +112,8 @@ body:has(#jump[open]){overflow:hidden}
 @media(max-width:570px){header{padding:9px 12px;gap:6px}header strong{font-size:21px}header img{width:31px;height:31px}#switcher{padding:7px 12px;font-size:16px;gap:6px}#streak{font-size:13px;padding:6px 8px}#streak .suffix{display:none}}
 @media(max-width:365px){#streak{display:none}#switcher{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){#jump[open]{animation:none}}
+.catalogBar,.track summary,.unit{display:flex;align-items:center;gap:14px}.toolsRow{margin:18px 0 24px}.catalogBar input{min-width:0}.trackTitle{margin:26px 0 12px}.track{background:#fff;border:1px solid #d2e3df;border-radius:18px;margin-bottom:10px;overflow:hidden}.track summary{list-style:none;padding:12px 18px;font-size:21px}.track summary::-webkit-details-marker{display:none}.track summary small{margin-left:auto;white-space:nowrap}.track summary:after{content:'+';font-size:23px}.track[open] summary:after{content:'−'}.track[open] summary{background:#f6fcfa}.symbol{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:13px;font-weight:800}.unit{border-top:1px solid #edf2f0;padding:6px 18px}.unit button:first-child{flex:1;text-align:left;padding:5px 0;border:0;background:transparent;line-height:1.3}.unit button:first-child:hover{box-shadow:none;color:#a33d14}.unit button:last-child{font-size:15px;padding:8px 13px}.unit small{display:block;font-weight:500;color:#516d63}.track summary:hover{background:#f1faf7}
+@media(max-width:550px){.catalogBar{flex-wrap:wrap;gap:8px}.catalogBar input{flex-basis:100%}.track summary{font-size:18px;gap:9px;padding:10px}.unit{padding:6px 10px;gap:8px}.unit button:first-child{font-size:16px}.unit button:last-child{padding:10px 8px}.toolsRow button{font-size:15px;padding:10px}.symbol{width:32px;height:34px}.track summary small{font-size:13px}}
 </style>
 <!-- Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
 
@@ -316,7 +318,90 @@ function choices(q){return q.options.map((s,i)=>'<button class="choice" onclick=
 function feedback(q,a){return q.options?'Bạn chọn '+q.options[a.num-1]+'<p><b>Đáp án đúng · '+q.options[q.ans-1]+'</b></p>'+q.work:'Bạn nhập '+fmt(a.num)+' '+q.unit+'<p><b>Đáp án '+fmt(q.ans)+' '+q.unit+'</b></p>'+q.work+' = '+fmt(q.ans)+' '+q.unit}
 
 
+const tracks=[
+['Facebook','f','#dceaff',[32,33,15]],
+['Google','G','#fff0c5',[34,35,16,19]],
+['TikTok','♪','#d2f3ef',[36,37,17]],
+['Shopee','S','#ffded0',[38,39,18,6]],
+['AI / Automation','✦','#ece1ff',[40,41,23,24]],
+['Phễu chuyển đổi','↘','#d4eddf',[1,0,2,31]],
+['Lời lỗ và hoàn hủy','₫','#ffe3b9',[3,4,5,7,8]],
+['Ngân sách và dự báo','%','#dce7ff',[9,28,22,11,12,29]],
+['Đo lường và thử nghiệm','∑','#eae1f9',[10,13,30,20,14,21]],
+['Công cụ và quản trị','✎','#f9eaa8',[25,26,27]]
+]
+const basics=[
+['Trang, bài đăng và quảng cáo','Phân biệt nơi bán, nội dung và cách tiếp cận khách.','Trang Facebook là nơi thương hiệu giới thiệu sản phẩm, nhận tin nhắn và đăng nội dung. Bài đăng tự nhiên có thể tiếp cận người xem mà không mua quảng cáo. Khi trả tiền phân phối quảng cáo, bạn chọn kết quả muốn đạt và đo chi phí cho kết quả đó.','Shop đèn muốn tư vấn kích thước. Đăng ảnh kèm số đo và lời mời nhắn tin. Nếu quảng bá, hãy ghi số cuộc trò chuyện có nhu cầu và số đơn chốt.','Viết một bài giới thiệu sản phẩm gồm lợi ích, bằng chứng và một hành động mong muốn.',
+'Nơi lưu thông tin công khai của shop?|Trang Facebook|Nhóm quảng cáo|Báo cáo chi phí',
+'Bài tự nhiên có đặc điểm nào?|Không bắt buộc mua lượt phân phối|Chỉ hiện cho người đã mua|Luôn tiếp cận mọi người theo dõi',
+'Muốn khách hỏi kích thước, nên mời họ làm gì?|Nhắn chiều rộng vị trí treo|Thả tim|Chia sẻ không kèm câu hỏi',
+'Đâu là dấu hiệu khách có nhu cầu rõ nhất?|Hỏi giá giao đến địa chỉ cụ thể|Lướt qua bài|Xem ảnh một giây',
+'Đánh giá hoạt động tư vấn bằng gì?|Số cuộc trò chuyện dẫn đến đơn|Số màu của ảnh|Lượt thích trang'],
+['Ba cấp trong Meta Ads','Chiến dịch → Nhóm quảng cáo → Quảng cáo','Chiến dịch xác định mục tiêu kinh doanh. Nhóm quảng cáo tổ chức các thiết lập như đối tượng và lịch chạy. Quảng cáo là phần khách nhìn thấy gồm hình, video, lời giới thiệu và nút hành động. Ngân sách có thể đặt ở cấp chiến dịch hoặc nhóm tùy cấu hình.','Một chiến dịch tìm khách tiềm năng có một nhóm tại Hà Nội. Trong nhóm, tạo hai mẫu cùng lời giới thiệu nhưng khác ảnh để so sánh.','Vẽ cấu trúc một chiến dịch với hai nhóm khách. Đặt tên mẫu để biết mình đang thử yếu tố nào.',
+'Mục tiêu tổng thể thuộc cấp nào?|Chiến dịch|Ảnh|Bình luận',
+'Muốn kiểm tra đối tượng của một nhóm, mở đâu?|Nhóm quảng cáo|Thư viện ảnh|Hộp thư',
+'Muốn sửa lời giới thiệu của mẫu, xem cấp nào?|Quảng cáo|Chiến dịch|Báo cáo',
+'Thử tác động của ảnh, giữ gì ổn định?|Tệp khách và nội dung chữ|Chỉ tên shop|Không cần giữ gì',
+'Ngân sách có thể được quản lý ở đâu?|Chiến dịch hoặc nhóm tùy cấu hình|Chỉ tại từng hình ảnh|Chỉ tại bài đăng tự nhiên'],
+['Google Search và ý định tìm kiếm','Tách điều người dùng hỏi khỏi từ khóa bạn chọn.','Cụm tìm kiếm là câu người dùng thực sự gõ. Từ khóa là cụm nhà quảng cáo chọn để kết nối với những tìm kiếm phù hợp. Người hỏi cách dùng thường muốn tìm hiểu, người hỏi giá hoặc nơi mua thường gần quyết định hơn.','Với từ khóa đèn bàn, khách có thể tìm cách sửa đèn bàn hoặc mua đèn bàn chống chói. Nếu shop chỉ bán mới, hãy kiểm tra nhóm tìm sửa chữa trước khi loại.','Viết ba câu khách có thể gõ. Đánh dấu từng câu là tìm hiểu, so sánh hoặc mua.',
+'Câu khách gõ trên Google gọi là gì?|Cụm tìm kiếm|Tiêu đề quảng cáo|Tên chiến dịch',
+'Từ khóa trong chiến dịch do ai chọn trong ví dụ?|Nhà quảng cáo|Đơn vị giao hàng|Khách sau khi nhận đơn',
+'Câu nào thể hiện ý định mua rõ nhất?|Mua đèn bàn giao ngay ở Hà Nội|Đèn bàn là gì|Lịch sử đèn điện',
+'Shop chỉ bán mới nên xem xét loại nhóm nào?|Tìm sửa chữa miễn phí|Tìm mua mới|So sánh hai mẫu đang bán',
+'Muốn biết khách thực sự gõ gì, xem đâu?|Báo cáo cụm tìm kiếm|Số lượt thích|Bảng tồn kho'],
+['Từ quảng cáo đến trang đích','Lời hứa trên quảng cáo cần khớp trang khách mở.','Trang đích là trang hiện ra sau lượt nhấp. Xác định một chuyển đổi chính như gửi yêu cầu hoặc mua hàng. Trước khi chạy, thử trên điện thoại từ lúc mở liên kết tới khi nhận xác nhận. Kiểm tra hệ thống đo đúng hành động.','Quảng cáo đèn bàn 399.000 đ dẫn thẳng tới trang đúng mẫu, đúng giá, có thông tin giao hàng và nút đặt. Chỉ tính đơn khi đặt thành công.','Soạn tiêu đề, chọn trang đích và ghi rõ thời điểm tính một chuyển đổi.',
+'Trang đích là gì?|Trang khách đến sau khi nhấp|Trang quản trị nhân viên|Báo cáo doanh thu',
+'Mẫu quảng cáo nói về một sản phẩm cụ thể nên dẫn tới đâu?|Trang đúng sản phẩm|Trang tuyển dụng|Danh sách mọi ngành hàng',
+'Mục tiêu là đơn đặt thành công. Khi nào tính đơn?|Khi hệ thống xác nhận đặt hàng|Ngay khi nhấp quảng cáo|Khi cuộn trang',
+'Nhiều nhấp nhưng ít tải xong, kiểm tra gì?|Liên kết và tốc độ trang|Chỉ số người theo dõi|Số nhân viên kho',
+'Trước khi chạy trên di động nên thử gì?|Toàn bộ quá trình đặt thử|Chỉ màu tiêu đề|Chỉ số lượng ảnh'],
+['Video ngắn đầu tiên','Mở đầu thu hút → Minh họa lợi ích → Mời hành động','Hook là đoạn mở đầu khiến người xem muốn ở lại. Phần giữa nên cho thấy sản phẩm giải quyết vấn đề thế nào. CTA là lời kêu gọi hành động. Quay dọc, giữ chữ dễ đọc và tránh vùng nút giao diện.','Mở bằng góc bàn tối, bật đèn để cho thấy sự khác biệt trong cùng khung hình, rồi mời xem kích thước tại trang sản phẩm.','Viết kịch bản 15 giây gồm ba cảnh. Mỗi cảnh chỉ truyền đạt một ý.',
+'Hook nằm ở đâu?|Đầu video|Trang thanh toán|Bảng báo cáo',
+'Minh họa công dụng đèn thế nào?|Bật đèn trong cùng khung hình|Chỉ hiện logo|Chỉ đọc tên shop',
+'CTA nào hướng tới xem sản phẩm?|Xem kích thước trong giỏ hàng|Hôm nay trời đẹp|Logo cuối video',
+'Vì sao tránh đặt chữ sát nút giao diện?|Chữ có thể bị che|Để tăng giá bán|Để tự giảm chi phí',
+'Bố cục nào dễ theo dõi?|Vấn đề, minh họa, hành động|Ba lời mời mua cùng lúc|Chỉ chiếu mã sản phẩm'],
+['Đọc hiệu quả video TikTok','Đo lần lượt xem, nhấp và mua.','Lượt xem phản ánh việc video được xem. Tỷ lệ xem hết cho biết khả năng giữ người. Tỷ lệ nhấp quảng cáo là số nhấp chia lượt hiển thị. Khi so video, dùng cùng kỳ và cùng mục tiêu. Khoanh vùng bước yếu rồi thử một thay đổi.','Hai video đều đạt 10.000 hiển thị. A có 100 nhấp, B có 200. B có tỷ lệ nhấp cao hơn, nhưng cần xem thêm đơn và chi phí để chọn mẫu bán hàng.','Chọn một video, ghi giả thuyết vì sao khách rời đi và viết một đoạn mở đầu thay thế.',
+'Xem hết phản ánh điều gì gần nhất?|Khả năng giữ người xem|Lợi nhuận|Số đơn giao',
+'Tính tỷ lệ nhấp quảng cáo bằng cách nào?|Nhấp chia hiển thị|Doanh thu chia chi|Đơn chia lượt mua',
+'Người xem rời ngay đầu video, nên thử gì?|Đổi đoạn mở đầu|Đổi phí vận chuyển trước|Tăng số hashtag ngẫu nhiên',
+'Nhấp nhiều nhưng ít mua nên kiểm tra đâu?|Giá, trang sản phẩm và đặt hàng|Chỉ nhạc mở đầu|Chỉ ảnh đại diện',
+'Video có nhiều lượt xem nhất chắc chắn lãi nhất không?|Cần thêm chi phí và đơn thực|Chắc chắn có|Cứ xem hết là có đơn'],
+['Gian hàng và trang sản phẩm','Một phân loại bán được cần có giá, ảnh và tồn kho đúng.','Gian hàng chứa các sản phẩm của shop. Một sản phẩm có thể có nhiều phân loại như màu và kích thước. SKU là mã để theo dõi từng mặt hàng cụ thể. Ảnh đầu, tiêu đề và thông số cần giúp khách chọn đúng phiên bản.','Đèn trắng và đèn đen cùng mẫu có hai mã DEN-TRANG và DEN-DEN. Khi bản đen hết, cập nhật tồn riêng để khách vẫn mua được bản trắng.','Tạo bảng hai phân loại gồm mã, giá, tồn kho và ảnh tương ứng.',
+'SKU giúp làm gì?|Theo dõi từng mặt hàng|Tính lượt xem video|Chọn nhạc',
+'Hai màu có tồn kho khác nhau nên quản lý thế nào?|Tách mã và tồn theo màu|Dùng một số tồn chung không phân biệt|Ẩn cả hai màu',
+'Ảnh đầu nên ưu tiên gì?|Đúng sản phẩm và rõ đặc điểm|Ảnh sản phẩm khác bán chạy|Chữ nhỏ phủ kín ảnh',
+'Khách hay chọn sai cỡ, nên bổ sung gì?|Bảng kích thước và hướng dẫn chọn|Thêm từ khóa không liên quan|Đổi tên shop',
+'Bản đen hết hàng, bản trắng còn. Làm gì?|Cập nhật tồn bản đen|Báo còn cả hai|Gửi màu khác không hỏi'],
+['Từ đơn đặt đến tiền thực nhận','Đối soát đơn, ưu đãi, phí và hoàn hàng.','Đơn đặt có thể bị hủy hoặc hoàn. Đối soát là so chi tiết từng đơn với khoản tiền sàn thanh toán. Tách voucher do shop chịu và phần sàn tài trợ. Từ khoản đã nhận, trừ giá vốn và những chi phí chưa khấu trừ để đánh giá lãi.','Sàn chuyển 350.000 đ sau phí. Vốn 200.000 đ, quảng cáo 70.000 đ chưa trừ. Nếu không còn biến phí khác, lãi đóng góp là 80.000 đ.','Lập ba cột gồm tiền đã nhận, chi phí còn thiếu và lãi. Kiểm tra một đơn hoàn riêng.',
+'Đơn vừa đặt có thể gặp tình huống nào?|Bị hủy trước giao|Luôn được thanh toán đủ|Không bao giờ hoàn',
+'Đối soát nên dùng khóa nào?|Mã đơn hàng|Tên màu phổ biến|Tên ngày trong tuần',
+'Phí sàn đã trừ trước khi chuyển tiền thì sao?|Không trừ lại|Trừ thêm lần nữa|Cộng vào giá vốn hai lần',
+'Vì sao tách nguồn tài trợ voucher?|Xác định phần shop thực chịu|Đổi tên phân loại|Tăng lượt xem',
+'Nhận 350 nghìn, vốn 200, quảng cáo 70 chưa trừ. Còn bao nhiêu nghìn?|80|150|280'],
+['Giao việc cho AI và kiểm tra đầu ra','Nêu mục tiêu, dữ liệu, giới hạn và định dạng.','AI tạo sinh có thể soạn văn bản từ yêu cầu gọi là prompt. Câu trả lời trôi chảy vẫn có thể sai. Chỉ đưa dữ liệu được phép sử dụng, bỏ thông tin nhận diện khách và đối chiếu giá, số liệu, cam kết với nguồn đã duyệt.','Yêu cầu thử: Viết ba tiêu đề cho đèn bàn 399.000 đ dành cho sinh viên, mỗi câu dưới 12 từ. Chỉ dùng dữ kiện đã cho, không tự thêm bảo hành.','Soạn prompt cho một sản phẩm. Đánh dấu mọi câu trong kết quả cần kiểm chứng trước khi đăng.',
+'Prompt là gì?|Yêu cầu gửi cho AI|Mã đơn|Ngân sách quảng cáo',
+'Muốn ba tiêu đề ngắn nên ghi gì?|Số lượng và độ dài mong muốn|Chỉ tên công ty|Chỉ ngày đăng',
+'AI tự thêm cam kết bảo hành, xử lý thế nào?|Bỏ hoặc xác minh với tài liệu duyệt|Đăng ngay|Thêm thời hạn dài hơn',
+'Phân tích doanh thu theo kênh cần dữ liệu nào?|Tổng hợp theo kênh đã bỏ thông tin cá nhân|Mật khẩu CRM|Số điện thoại từng khách',
+'Kiểm tra số liệu AI tóm tắt bằng gì?|Bảng nguồn và phép tính độc lập|Độ tự tin của câu chữ|Số đoạn văn'],
+['Tự động hóa quy trình đầu tiên','Sự kiện kích hoạt → Điều kiện → Hành động → Nhật ký','Automation là để hệ thống làm các bước lặp lại theo quy tắc. Trigger là sự kiện bắt đầu. Điều kiện quyết định có chạy tiếp không. Hành động tạo kết quả, nhật ký ghi điều đã xảy ra. Thử với dữ liệu mẫu trước khi cho chạy thật.','Lúc 8h, đọc báo cáo hôm qua. Nếu đủ cả ba kênh thì tính tổng và tạo bản nháp. Thiếu kênh thì báo lỗi. Ghi ngày báo cáo để chạy lại không tạo trùng.','Vẽ luồng và thử ba trường hợp gồm đủ dữ liệu, thiếu một nguồn và chạy lại cùng ngày.',
+'Trong ví dụ, điều gì khởi động luồng?|Đến 8h|Tên người đọc|Màu biểu đồ',
+'Bước nào là điều kiện?|Đủ dữ liệu ba kênh|Tạo bản nháp|Ghi nhật ký',
+'Khi thiếu một nguồn chi phí nên làm gì?|Báo thiếu và dừng kết luận|Tự điền 0|Xóa các nguồn khác',
+'Cách tránh tạo trùng báo cáo ngày?|Kiểm tra mã ngày đã xử lý|Đổi màu báo cáo|Tăng số lần gửi',
+'Nên tự động hóa việc nào đầu tiên?|Gom báo cáo mẫu lặp lại mỗi sáng|Tự quyết định tăng ngân sách không giới hạn|Tự đăng mọi nội dung chưa duyệt']
+]
+basics.forEach(([title,key,body,example],i)=>topics.push([title,tracks[Math.floor(i/2)][0],key,body,example]))
+function basicQuestion(i,seed){
+const [prompt,correct,...other]=basics[i-32][5+seed%5].split('|')
+const slot=Math.floor(seed/5)%3
+other.splice(slot,0,correct)
+return {prompt,options:other,ans:slot+1,unit:'',work:topics[i][2]}
+}
+
 function question(i,seed){
+if(i>=32)return basicQuestion(i,seed)
 if(i>=15)return extra(i,seed)
 let x=seed>>>0,r=n=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return Math.floor(x/4294967296*n)},a=6+r(7),v=a*100000,c=(3+r(5))*1000,p=1+r(5),m=35+5*r(5),b=5*r(5),d=70+5*r(6),k=150+10*r(16),u=20+r(20),z=2+r(5),h=10+r(7),f=50+r(20),j=r(3)+2,w=r(4)+2,t=5+r(6),y=5+r(10)
 let [prompt,ans,work,unit='đ']=[
@@ -420,11 +505,41 @@ for(let n=0;n<2;n++)a.push([15+(2*D+n)%advanced.length,D*50+n*337+(n?4:0)])
 return a
 }
 function home(){D=date();let a=db.days[D]||[],count=a.length
-show('<section class="hero">'+art+'<div><small>BÀI TẬP NGÀY '+new Date().toLocaleDateString('vi-VN')+'</small><h1>'+(count===5?'Đã về đích hôm nay!':'Luyện tính hiệu quả <br>quảng cáo')+'</h1><p>5 bài toán thực chiến · Khoảng 10 phút</p><button class="go" onclick="start()">'+(count===5?'Xem lời giải':count?'Tiếp tục luyện':'Bắt đầu luyện')+'　→</button></div></section>'+headline()+'<div class="layout"><article><div class="row"><h2>Lộ trình hôm nay</h2><b>'+count+'/5</b></div><progress max="5" value="'+count+'"></progress>'+daily().map(([i],k)=>'<button class="item" '+tint(i)+' onclick="start('+Math.min(count,k)+')"><span class="tag '+(a[k]?.right?'done':'')+'">'+(a[k]?a[k].right?'✓':'×':'0'+(k+1))+'</span><span>'+topics[i][0]+'<small class="muted">'+topics[i][1]+'</small></span><span>'+(k>count?'·':'→')+'</span></button>').join('')+'</article><div><article><h3>7 ngày gần nhất</h3><div class="days">'+Array.from({length:7},(_,i)=>{let day=D-6+i;return '<div class="'+(db.days[day]?.length===5?'yes':'')+'">'+['CN','T2','T3','T4','T5','T6','T7'][new Date(day*86400000).getUTCDay()]+'<b>'+new Date(day*86400000).getUTCDate()+'</b></div>'}).join('')+'</div><small>Hoàn thành 5 câu để giữ chuỗi ngày học.</small></article><br><article><h3>Kho kiến thức</h3><p>Đã đọc '+db.read.length+'/32 bài học</p><button onclick="library()">Tra công thức →</button></article></div></div>')}
-function library(){show('<h1>Kho kiến thức</h1><p>32 bài học · Chọn bài để xem ví dụ và thực hành.</p><form onsubmit="return false"><input id="search" placeholder="Tìm CPA, ROAS, hoàn hủy…" oninput="term=this.value;cards()"><select id="category" onchange="filter=this.value;cards()"><option value="">Mọi chủ đề</option>'+[...new Set(topics.map(t=>t[1]))].map(s=>'<option>'+s+'</option>').join('')+'</select></form><div id="cards" class="grid"></div>',1);$('search').value=term;$('category').value=filter;cards()}
-function cards(){$('cards').innerHTML=topics.map(([s,g,f],i)=>(!filter||filter===g)&&topics[i].join(' ').toLowerCase().includes(term.trim().toLowerCase())?'<button class="card" '+tint(i)+' onclick="lesson('+i+')"><span class="tag">'+g+(db.read.includes(i)?' ✓':'')+'</span><b>'+s+'</b>'+f+'</button>':'').join('')||'Không có bài phù hợp.'}
-function lesson(i){let [s,g,f,n,e]=topics[i];if(!db.read.includes(i))db.read.push(i);save();show('<article class="sheet"><button onclick="library()">← Kho kiến thức</button><hr><p>'+g+'</p><h1>'+s+'</h1><div class="box"><b>'+f+'</b></div><p>'+n+'</p><h3>Ví dụ</h3><p>'+e+'</p><button class="primary" onclick="free(['+i+'],5)">Luyện 5 câu →</button></article>',1)}
-function practice(){show('<h1>Luyện tập</h1><p>17 bài mới có cả trắc nghiệm tình huống và bài tính. Mỗi chủ đề có 5 câu.</p><div class="row"><button class="primary" onclick="free(topics.map((_,i)=>i).sort(()=>Math.random()-.5),10)">Đề tổng hợp · 10 câu</button><button '+(db.miss.length?'':'disabled')+' onclick="review()">Ôn câu sai ('+db.miss.length+')</button></div><div class="grid">'+topics.map(([s,g],i)=>'<button class="card" '+tint(i)+' onclick="free(['+i+'],5)"><span class="tag">'+g+'</span><b>'+s+' →</b></button>').join('')+'</div>',2)}
+show('<section class="hero">'+art+'<div><small>BÀI TẬP NGÀY '+new Date().toLocaleDateString('vi-VN')+'</small><h1>'+(count===5?'Đã về đích hôm nay!':'Luyện tính hiệu quả <br>quảng cáo')+'</h1><p>5 bài toán thực chiến · Khoảng 10 phút</p><button class="go" onclick="start()">'+(count===5?'Xem lời giải':count?'Tiếp tục luyện':'Bắt đầu luyện')+'　→</button></div></section>'+headline()+'<div class="layout"><article><div class="row"><h2>Lộ trình hôm nay</h2><b>'+count+'/5</b></div><progress max="5" value="'+count+'"></progress>'+daily().map(([i],k)=>'<button class="item" '+tint(i)+' onclick="start('+Math.min(count,k)+')"><span class="tag '+(a[k]?.right?'done':'')+'">'+(a[k]?a[k].right?'✓':'×':'0'+(k+1))+'</span><span>'+topics[i][0]+'<small class="muted">'+topics[i][1]+'</small></span><span>'+(k>count?'·':'→')+'</span></button>').join('')+'</article><div><article><h3>7 ngày gần nhất</h3><div class="days">'+Array.from({length:7},(_,i)=>{let day=D-6+i;return '<div class="'+(db.days[day]?.length===5?'yes':'')+'">'+['CN','T2','T3','T4','T5','T6','T7'][new Date(day*86400000).getUTCDay()]+'<b>'+new Date(day*86400000).getUTCDate()+'</b></div>'}).join('')+'</div><small>Hoàn thành 5 câu để giữ chuỗi ngày học.</small></article><br><article><h3>Kho kiến thức</h3><p>Đã đọc '+db.read.length+'/'+topics.length+' bài học</p><button onclick="library()">Tra công thức →</button></article></div></div>')}
+let selectedTrack=0,viewMode=1,sourceView=1
+const foldText=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
+function library(){catalog(1)}
+function practice(){catalog(2)}
+function catalog(n){
+viewMode=n
+show('<h1>'+(n===1?'Kho kiến thức':'Luyện tập')+'</h1><p>'+(n===1?'Mới bắt đầu? Chọn một nền tảng, học hai bài nhập môn rồi thử áp dụng.':'Mỗi bài có 5 câu. Chọn Nhập môn để bắt đầu với các tình huống cơ bản.')+'</p>'+(n===2?'<div class="row toolsRow"><button class="primary" onclick="free(topics.map((_,i)=>i).sort(()=>Math.random()-.5),10)">Đề tổng hợp · 10 câu</button><button '+(db.miss.length?'':'disabled')+' onclick="review()">Ôn câu sai ('+db.miss.length+')</button></div>':'')+'<div class="catalogBar"><input type="search" id="search" aria-label="Tìm bài học" placeholder="Tìm Facebook, CPA, ngân sách…" oninput="term=this.value;cards()"><select id="category" aria-label="Cấp độ" onchange="filter=this.value;cards()"><option value="">Tất cả cấp độ</option><option value="intro">Nhập môn</option><option value="apply">Ứng dụng</option></select></div><div id="cards"></div>',n)
+$('search').value=term;$('category').value=filter;cards()
+}
+function cards(){
+const query=foldText(term.trim()),filtered=query||filter
+let out=''
+for(let section=0;section<2;section++){
+let block=''
+tracks.forEach(([name,icon,color,ids],k)=>{
+if(Math.floor(k/5)!==section)return
+let matches=ids.filter(i=>(!filter||(filter==='intro')===(i>=32))&&foldText(name+' '+topics[i].join(' ')).includes(query))
+if(!matches.length)return
+block+='<details class="track" '+(filtered||selectedTrack===k?'open':'')+'><summary onclick="selectedTrack=this.parentElement.open?-1:'+k+'"><span class="symbol" style="background:'+color+'">'+icon+'</span><b>'+name+'</b><small>'+matches.length+' bài</small></summary>'+matches.map(i=>'<div class="unit"><button onclick="'+(viewMode===1?'lesson('+i+')':'free(['+i+'],5)')+'"><small>'+(i>=32?'Nhập môn':'Ứng dụng')+(db.read.includes(i)?' · Đã đọc':'')+'</small>'+topics[i][0]+'</button><button onclick="'+(viewMode===1?'free(['+i+'],5)':'lesson('+i+')')+'">'+(viewMode===1?'Luyện tập':'Xem bài')+'</button></div>').join('')+'</details>'
+})
+if(block)out+='<h3 class="trackTitle">'+(section?'Kỹ năng chuyên môn':'Học theo nền tảng')+'</h3>'+block
+}
+$('cards').innerHTML=out||'<p>Không tìm thấy bài phù hợp. <button onclick="term=filter=\x27\x27;catalog(viewMode)">Xóa bộ lọc</button></p>'
+}
+function lesson(i){
+sourceView=viewMode
+const [title,group,key,body,example]=topics[i]
+const k=tracks.findIndex(t=>t[3].includes(i)),ids=tracks[k][3],next=ids[ids.indexOf(i)+1]
+selectedTrack=k
+if(!db.read.includes(i))db.read.push(i)
+save()
+show('<article class="sheet"><button onclick="catalog(sourceView)">← '+(sourceView===1?'Kho kiến thức':'Luyện tập')+'</button><hr><p class="tag">'+tracks[k][0]+' · '+(i>=32?'Nhập môn':'Ứng dụng')+'</p><h1>'+title+'</h1><div class="box"><b>'+key+'</b></div><p>'+body+'</p><h3>Ví dụ</h3><p>'+example+'</p>'+(i>=32?'<h3>Thử làm ngay</h3><p>'+basics[i-32][4]+'</p>':'')+'<div class="row"><button class="primary" onclick="free(['+i+'],5)">Luyện 5 câu →</button>'+(next!==undefined?'<button onclick="lesson('+next+')">Bài tiếp theo →</button>':'')+'</div></article>',1)
+}
+
 function start(k){draft="";mode=0;list=daily();if(!db.days[D]?.length)(db.newDays??={})[D]=true;marks=db.days[D]??=[];pos=k??(marks.length===5?0:marks.length);quiz()}
 function free(ids,n){draft="";mode=1;marks=[];pos=0;list=Array.from({length:n},(_,k)=>[ids[k%ids.length],Math.floor(Math.random()*800000000)*5+(ids[k%ids.length]>=15?(ids.length===1?k:(k%3===0?0:1)):k%5)]);quiz()}
 function review(){draft="";if(!db.miss.length)return practice();mode=2;marks=[];pos=0;list=db.miss.slice();quiz()}
@@ -441,7 +556,7 @@ let num=Number(v.replace(',','.')),pair=list[pos],q=question(...pair),right=Math
 draft="";marks.push({num,right});if(marks.length===list.length)track(mode===0?"daily_complete":"practice_complete");db.runs++;db.correct=(db.correct||0)+Number(right)
 db.miss=db.miss.filter(x=>String(x)!==String(pair));if(!right)db.miss.push(pair)
 save();quiz()}
-function historyPage(){show('<h1>Tiến độ học tập</h1><article><h2>'+db.runs+' câu đã làm · '+(db.runs?fmt(100*db.correct/db.runs):0)+'% đúng</h2><p>Tính cả các lần ôn lại. Đã đọc '+db.read.length+'/32 bài.</p><button onclick="review()">'+(db.miss.length?'Ôn '+db.miss.length+' câu sai':'Luyện thêm')+'</button><hr><h3>Lịch sử bài hằng ngày</h3>'+(Object.keys(db.days).reverse().filter(d=>db.days[d].length).map(d=>'<p>'+new Date(d*86400000).toLocaleDateString('vi-VN',{timeZone:'UTC'})+' · Đã làm '+db.days[d].length+'/5 · Đúng '+db.days[d].filter(a=>a.right).length+'</p>').join('')||'Chưa có bài hằng ngày.')+'<hr><small>Tiến độ lưu trên trình duyệt này. Hãy mở cùng tệp và dùng cùng hồ sơ trình duyệt.</small></article>',3)}
+function historyPage(){show('<h1>Tiến độ học tập</h1><article><h2>'+db.runs+' câu đã làm · '+(db.runs?fmt(100*db.correct/db.runs):0)+'% đúng</h2><p>Tính cả các lần ôn lại. Đã đọc '+db.read.length+'/'+topics.length+' bài.</p><button onclick="review()">'+(db.miss.length?'Ôn '+db.miss.length+' câu sai':'Luyện thêm')+'</button><hr><h3>Lịch sử bài hằng ngày</h3>'+(Object.keys(db.days).reverse().filter(d=>db.days[d].length).map(d=>'<p>'+new Date(d*86400000).toLocaleDateString('vi-VN',{timeZone:'UTC'})+' · Đã làm '+db.days[d].length+'/5 · Đúng '+db.days[d].filter(a=>a.right).length+'</p>').join('')||'Chưa có bài hằng ngày.')+'<hr><small>Tiến độ lưu trên trình duyệt này. Hãy mở cùng tệp và dùng cùng hồ sơ trình duyệt.</small></article>',3)}
 const gaID=''
 const gaReady=typeof location!=='undefined'&&/^G-[A-Z0-9]+$/.test(gaID)&&location.hostname==='0366009501.github.io'
 function analyticsConsent(yes){
